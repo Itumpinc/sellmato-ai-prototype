@@ -32,7 +32,8 @@ import {
   Youtube,
   ExternalLink,
   Crown,
-  Flame
+  Flame,
+  CheckCircle
 } from 'lucide-react';
 
 const EnhancedInfluencerDashboard = ({ user, token, apiRequest }) => {
