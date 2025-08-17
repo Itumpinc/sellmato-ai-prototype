@@ -24,7 +24,7 @@ import CommunityHub from './components/CommunityHub';
 import LiveSelling from './components/LiveSelling';
 
 // Icons
-import { ShoppingBag, Plus, Star, TrendingUp, Users, DollarSign, Package, Eye, EyeOff } from 'lucide-react';
+import { ShoppingBag, Plus, Star, TrendingUp, Users, DollarSign, Package, Eye, EyeOff, Video, MessageCircle } from 'lucide-react';
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
