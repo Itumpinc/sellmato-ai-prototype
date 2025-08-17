@@ -352,12 +352,52 @@ const StorefrontView = ({ slug }) => {
 // Main App Component
 function App() {
   const { user, loading, showLanding, setShowLanding } = useAuth();
+  const [currentPage, setCurrentPage] = useState('dashboard');
+  const [products, setProducts] = useState([]);
+
+  // Fetch products for live selling
+  useEffect(() => {
+    const fetchProducts = async () => {
+      if (user && localStorage.getItem('token')) {
+        try {
+          const api = apiRequest(localStorage.getItem('token'));
+          const response = await api.get('/products');
+          setProducts(response.data);
+        } catch (error) {
+          console.error('Failed to load products');
+        }
+      }
+    };
+    
+    fetchProducts();
+  }, [user]);
 
   if (loading) {
     return <div className="flex items-center justify-center min-h-screen">
       <div className="text-center">Loading...</div>
     </div>;
   }
+
+  const renderContent = () => {
+    if (!user) return null;
+    
+    switch (currentPage) {
+      case 'community':
+        return <CommunityHub user={user} />;
+      case 'live-selling':
+        return <LiveSelling user={user} products={products} />;
+      case 'dashboard':
+      default:
+        if (user.role === 'influencer') {
+          return <EnhancedInfluencerDashboard user={user} token={localStorage.getItem('token')} apiRequest={apiRequest} />;
+        } else if (user.role === 'admin') {
+          return <AdminDashboard user={user} token={localStorage.getItem('token')} />;
+        } else if (user.role === 'marketer') {
+          return <MarketerDashboard user={user} token={localStorage.getItem('token')} />;
+        }
+        return <div>Role not supported yet!</div>;
+    }
+  };
 
   return (
     <Routes>
@@ -367,11 +407,8 @@ function App() {
           <LandingPage onGetStarted={() => setShowLanding(false)} />
         ) : user ? (
           <div>
-            <Header />
-            {user.role === 'influencer' && <EnhancedInfluencerDashboard user={user} token={localStorage.getItem('token')} apiRequest={apiRequest} />}
-            {user.role === 'admin' && <AdminDashboard user={user} token={localStorage.getItem('token')} />}
-            {user.role === 'marketer' && <MarketerDashboard user={user} token={localStorage.getItem('token')} />}
-            {!['influencer', 'admin', 'marketer'].includes(user.role) && <div>Role not supported yet!</div>}
+            <EnhancedHeader currentPage={currentPage} setCurrentPage={setCurrentPage} />
+            {renderContent()}
           </div>
         ) : (
           <AuthForm />
