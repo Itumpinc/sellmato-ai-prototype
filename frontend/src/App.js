@@ -108,6 +108,113 @@ const apiRequest = (token) => {
 };
 
 // Components
+const EnhancedHeader = ({ currentPage, setCurrentPage }) => {
+  const { user, logout } = useAuth();
+  
+  const navigationItems = [
+    { 
+      id: 'dashboard', 
+      label: 'Dashboard', 
+      icon: <TrendingUp className="w-4 h-4" />,
+      roles: ['influencer', 'admin', 'marketer']
+    },
+    { 
+      id: 'community', 
+      label: 'Community', 
+      icon: <Users className="w-4 h-4" />,
+      roles: ['influencer', 'marketer']
+    },
+    { 
+      id: 'live-selling', 
+      label: 'Live Selling', 
+      icon: <Video className="w-4 h-4" />,
+      roles: ['influencer', 'marketer']
+    }
+  ];
+
+  const availableItems = navigationItems.filter(item => item.roles.includes(user.role));
+  
+  return (
+    <header className="border-b border-slate-200 bg-white/90 backdrop-blur-md sticky top-0 z-50">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex justify-between items-center h-16">
+          <div className="flex items-center space-x-8">
+            <div className="flex items-center space-x-2">
+              <div className="w-8 h-8 bg-gradient-to-br from-orange-500 to-red-500 rounded-lg flex items-center justify-center">
+                <ShoppingBag className="w-5 h-5 text-white" />
+              </div>
+              <h1 className="text-xl font-bold text-slate-900">SellMato</h1>
+            </div>
+            
+            {/* Navigation */}
+            <nav className="hidden md:flex items-center space-x-1">
+              {availableItems.map((item) => (
+                <button
+                  key={item.id}
+                  onClick={() => setCurrentPage(item.id)}
+                  className={`flex items-center space-x-2 px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
+                    currentPage === item.id
+                      ? 'bg-orange-100 text-orange-700'
+                      : 'text-slate-600 hover:text-orange-600 hover:bg-orange-50'
+                  }`}
+                >
+                  {item.icon}
+                  <span>{item.label}</span>
+                </button>
+              ))}
+            </nav>
+          </div>
+          
+          {user && (
+            <div className="flex items-center space-x-4">
+              {/* Live Status */}
+              <div className="flex items-center space-x-2">
+                <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+                <span className="text-sm text-slate-600">Online</span>
+              </div>
+              
+              <div className="flex items-center space-x-2">
+                <Avatar>
+                  <AvatarFallback className="bg-orange-100 text-orange-700">
+                    {user.name.charAt(0).toUpperCase()}
+                  </AvatarFallback>
+                </Avatar>
+                <div className="hidden sm:block">
+                  <p className="text-sm font-medium text-slate-900">{user.name}</p>
+                  <p className="text-xs text-slate-500 capitalize">{user.role}</p>
+                </div>
+              </div>
+              <Button variant="ghost" onClick={logout} className="text-slate-600">
+                Logout
+              </Button>
+            </div>
+          )}
+        </div>
+        
+        {/* Mobile Navigation */}
+        <div className="md:hidden border-t border-slate-200 py-2">
+          <div className="flex items-center space-x-1 overflow-x-auto">
+            {availableItems.map((item) => (
+              <button
+                key={item.id}
+                onClick={() => setCurrentPage(item.id)}
+                className={`flex items-center space-x-2 px-3 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors ${
+                  currentPage === item.id
+                    ? 'bg-orange-100 text-orange-700'
+                    : 'text-slate-600 hover:text-orange-600 hover:bg-orange-50'
+                }`}
+              >
+                {item.icon}
+                <span>{item.label}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+    </header>
+  );
+};
+
 const Header = () => {
   const { user, logout } = useAuth();
   
