@@ -178,7 +178,7 @@ const CommunityHub = ({ user }) => {
     setCircles(mockCircles);
   }, []);
 
-  const canCreateThread = user.level >= 10 || (user.role === 'marketer' && parseFloat(user.total_earnings?.replace('$', '') || 0) > 5000);
+  const canCreateThread = user.level >= 10 || (user.role === 'marketer' && parseFloat((user.total_earnings || '$0').replace('$', '') || '0') > 5000);
 
   const handleCreateThread = () => {
     if (!canCreateThread) {
