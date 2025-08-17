@@ -5,7 +5,7 @@ from datetime import datetime
 import uuid
 
 class SellMatoAPITester:
-    def __init__(self, base_url="https://sellpower.preview.emergentagent.com"):
+    def __init__(self, base_url="https://21d9f4f7-f6ae-416d-8f2d-b76f4cc1cc1e.preview.emergentagent.com"):
         self.base_url = base_url
         self.api_url = f"{base_url}/api"
         self.token = None
