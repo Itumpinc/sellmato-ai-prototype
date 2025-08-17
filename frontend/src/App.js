@@ -20,6 +20,8 @@ import LandingPage from './components/LandingPage';
 import AdminDashboard from './components/AdminDashboard';
 import MarketerDashboard from './components/MarketerDashboard';
 import EnhancedInfluencerDashboard from './components/EnhancedInfluencerDashboard';
+import CommunityHub from './components/CommunityHub';
+import LiveSelling from './components/LiveSelling';
 
 // Icons
 import { ShoppingBag, Plus, Star, TrendingUp, Users, DollarSign, Package, Eye, EyeOff } from 'lucide-react';
